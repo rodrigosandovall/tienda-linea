@@ -5,14 +5,13 @@ const Inicio = () => {
   const [productos, setProductos] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState("");
-  const [busqueda, setBUsqueda] = useState("");
+  const [busqueda, setBusqueda] = useState("");
   const [categorias, setCategorias] = useState([]);
   const [busquedaCategoria, setBusquedaCategoria] = useState("");
-  console.log(busqueda);
   useEffect(() => {
     const traer = async () => {
       try {
-        const respuesta = await fetch("https://dummyjson.com/products");
+        const respuesta = await fetch("https://dummyjson.com/products?limit=0");
         const data = await respuesta.json();
         setProductos(data.products);
       } catch (err) {
@@ -36,8 +35,10 @@ const Inicio = () => {
     traerCategorias();
   }, []);
 
-  const productosFiltrados = productos.filter((producto) =>
-    producto.title.toLowerCase().includes(busqueda.toLowerCase()),
+  const productosFiltrados = productos.filter(
+    (producto) =>
+      producto.title.toLowerCase().includes(busqueda.toLowerCase()) &&
+      (busquedaCategoria === "" || producto.category === busquedaCategoria),
   );
 
   if (error) {
@@ -54,15 +55,18 @@ const Inicio = () => {
         type="text"
         value={busqueda}
         onChange={(event) => {
-          setBUsqueda(event.target.value);
+          setBusqueda(event.target.value);
         }}
       />
+      <label htmlFor="categories"> Categorías:</label>
       <select
+        id="categories"
         value={busquedaCategoria}
         onChange={(event) => {
           setBusquedaCategoria(event.target.value);
         }}
       >
+        <option value="">Todas</option>
         {categorias.map((categoria) => {
           return (
             <option key={categoria} value={categoria}>
@@ -71,6 +75,10 @@ const Inicio = () => {
           );
         })}
       </select>
+      {productosFiltrados.length === 0 && <p>No se encontraron productos 😕</p>}
+      <p>
+        Mostrando {productosFiltrados.length} de {productos.length} productos
+      </p>
       {productosFiltrados.map((producto) => (
         <ProductCard
           key={producto.id}
