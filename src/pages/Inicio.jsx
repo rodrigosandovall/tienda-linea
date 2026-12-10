@@ -82,6 +82,7 @@ const Inicio = () => {
       {productosFiltrados.map((producto) => (
         <ProductCard
           key={producto.id}
+          id={producto.id}
           titulo={producto.title}
           precio={producto.price}
           descripcion={producto.description}
