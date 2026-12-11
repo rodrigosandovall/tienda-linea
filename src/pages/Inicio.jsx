@@ -12,6 +12,8 @@ const Inicio = () => {
     const traer = async () => {
       try {
         const respuesta = await fetch("https://dummyjson.com/products?limit=0");
+        if (!respuesta.ok)
+          throw new Error("No se pudieron cargar los productos");
         const data = await respuesta.json();
         setProductos(data.products);
       } catch (err) {
@@ -26,11 +28,17 @@ const Inicio = () => {
 
   useEffect(() => {
     const traerCategorias = async () => {
-      const respuesta = await fetch(
-        "https://dummyjson.com/products/category-list",
-      );
-      const data = await respuesta.json();
-      setCategorias(data);
+      try {
+        const respuesta = await fetch(
+          "https://dummyjson.com/products/category-list",
+        );
+        if (!respuesta.ok)
+          throw new Error("No se pudieron cargar las categorías");
+        const data = await respuesta.json();
+        setCategorias(data);
+      } catch (err) {
+        console.error(err);
+      }
     };
     traerCategorias();
   }, []);

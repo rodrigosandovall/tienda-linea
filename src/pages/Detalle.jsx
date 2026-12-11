@@ -1,18 +1,28 @@
 import { useParams } from "react-router";
 import { useState, useEffect } from "react";
 const Detalle = () => {
+  const [error, setError] = useState(null);
   const { id } = useParams();
   const [producto, setProducto] = useState(null);
 
   useEffect(() => {
     const traerProducto = async () => {
-      const respuesta = await fetch(`https://dummyjson.com/products/${id}`);
-      const data = await respuesta.json();
-      setProducto(data);
+      try {
+        // 🆕
+        const respuesta = await fetch(`https://dummyjson.com/products/${id}`);
+        if (!respuesta.ok) throw new Error("Producto no encontrado"); // 1️⃣
+        const data = await respuesta.json();
+        setProducto(data);
+      } catch (err) {
+        // 🆕
+        console.error(err);
+        setError("Este producto no existe 😕"); // 2️⃣
+      }
     };
     traerProducto();
   }, [id]);
 
+  if (error) return <p>{error}</p>;
   if (!producto) return <p>Cargando producto...</p>;
 
   return (
