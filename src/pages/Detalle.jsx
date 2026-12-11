@@ -18,7 +18,19 @@ const Detalle = () => {
   return (
     <main>
       <h1>{producto.title}</h1>
+
+      <div>
+        {producto.images.map((imagen) => (
+          <img key={imagen} src={imagen} alt={producto.title} width="200" />
+        ))}
+      </div>
+
       <p>${producto.price}</p>
+      <p>{producto.description}</p>
+      <p>Categoría: {producto.category}</p>
+      <p>⭐ {producto.rating}</p>
+      <p>Disponibles: {producto.stock}</p>
+      {producto.stock < 10 && <p>⚠️ ¡Últimas piezas!</p>}
     </main>
   );
 };
