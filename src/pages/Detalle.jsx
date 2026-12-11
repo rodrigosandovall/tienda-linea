@@ -8,15 +8,13 @@ const Detalle = () => {
   useEffect(() => {
     const traerProducto = async () => {
       try {
-        // 🆕
         const respuesta = await fetch(`https://dummyjson.com/products/${id}`);
-        if (!respuesta.ok) throw new Error("Producto no encontrado"); // 1️⃣
+        if (!respuesta.ok) throw new Error("Producto no encontrado");
         const data = await respuesta.json();
         setProducto(data);
       } catch (err) {
-        // 🆕
         console.error(err);
-        setError("Este producto no existe 😕"); // 2️⃣
+        setError("Este producto no existe 😕");
       }
     };
     traerProducto();
