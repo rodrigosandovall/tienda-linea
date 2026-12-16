@@ -1,6 +1,6 @@
 import { useParams } from "react-router";
 import { useState, useEffect } from "react";
-const Detalle = () => {
+const Detalle = ({ agregarAlCarrito }) => {
   const [error, setError] = useState(null);
   const { id } = useParams();
   const [producto, setProducto] = useState(null);
@@ -34,6 +34,9 @@ const Detalle = () => {
       </div>
 
       <p>${producto.price}</p>
+      <button onClick={() => agregarAlCarrito(producto)}>
+        Agregar al carrito 🛒
+      </button>
       <p>{producto.description}</p>
       <p>Categoría: {producto.category}</p>
       <p>⭐ {producto.rating}</p>

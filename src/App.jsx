@@ -3,16 +3,37 @@ import Inicio from "./pages/Inicio";
 import Carrito from "./pages/Carrito";
 import NoEncontrada from "./pages/NoEncontrada";
 import Detalle from "./pages/Detalle";
+import { useState } from "react";
 const App = () => {
+  const [carrito, setCarrito] = useState([]);
+  const agregarAlCarrito = (producto) => {
+    const yaEsta = carrito.find((item) => item.id === producto.id);
+    if (yaEsta) {
+      setCarrito(
+        carrito.map((item) =>
+          item.id === producto.id
+            ? { ...item, cantidad: item.cantidad + 1 }
+            : item,
+        ),
+      );
+    } else {
+      setCarrito([...carrito, { ...producto, cantidad: 1 }]);
+    }
+  };
+  const totalPiezas = carrito.reduce((total, item) => total + item.cantidad, 0);
   return (
     <>
       <nav>
-        <Link to="/">Inicio</Link> | <Link to="/carrito">Carrito</Link>
+        <Link to="/">Inicio</Link> |{" "}
+        <Link to="/carrito">Carrito ({totalPiezas})</Link>
       </nav>
       <Routes>
         <Route path="/" element={<Inicio />} />
         <Route path="/carrito" element={<Carrito />} />
-        <Route path="/producto/:id" element={<Detalle />} />
+        <Route
+          path="/producto/:id"
+          element={<Detalle agregarAlCarrito={agregarAlCarrito} />}
+        />
         <Route path="*" element={<NoEncontrada />} />
       </Routes>
     </>
