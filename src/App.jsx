@@ -24,6 +24,10 @@ const App = () => {
     }
   };
 
+  const quitarDelCarrito = (id) => {
+    setCarrito(carrito.filter((item) => item.id !== id));
+  };
+
   const totalPiezas = carrito.reduce((total, item) => total + item.cantidad, 0);
 
   return (
@@ -35,7 +39,12 @@ const App = () => {
 
       <Routes>
         <Route path="/" element={<Inicio />} />
-        <Route path="/carrito" element={<Carrito carrito={carrito} />} />
+        <Route
+          path="/carrito"
+          element={
+            <Carrito carrito={carrito} quitarDelCarrito={quitarDelCarrito} />
+          }
+        />
         <Route
           path="/producto/:id"
           element={<Detalle agregarAlCarrito={agregarAlCarrito} />}

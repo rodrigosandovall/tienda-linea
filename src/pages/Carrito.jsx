@@ -1,4 +1,4 @@
-const Carrito = ({ carrito }) => {
+const Carrito = ({ carrito, quitarDelCarrito }) => {
   if (carrito.length === 0) {
     return (
       <main>
@@ -17,6 +17,7 @@ const Carrito = ({ carrito }) => {
           <h2>{item.title}</h2>
           <p>${item.price}</p>
           <p>Cantidad: {item.cantidad}</p>
+          <button onClick={() => quitarDelCarrito(item.id)}>🗑️ Quitar</button>
         </article>
       ))}
     </main>
