@@ -28,6 +28,20 @@ const App = () => {
     setCarrito(carrito.filter((item) => item.id !== id));
   };
 
+  const restarDelCarrito = (id) => {
+    const item = carrito.find((p) => p.id === id);
+
+    if (item.cantidad === 1) {
+      quitarDelCarrito(id);
+    } else {
+      setCarrito(
+        carrito.map((p) =>
+          p.id === id ? { ...p, cantidad: p.cantidad - 1 } : p,
+        ),
+      );
+    }
+  };
+
   const totalPiezas = carrito.reduce((total, item) => total + item.cantidad, 0);
 
   return (
@@ -42,7 +56,12 @@ const App = () => {
         <Route
           path="/carrito"
           element={
-            <Carrito carrito={carrito} quitarDelCarrito={quitarDelCarrito} />
+            <Carrito
+              carrito={carrito}
+              agregarAlCarrito={agregarAlCarrito}
+              restarDelCarrito={restarDelCarrito}
+              quitarDelCarrito={quitarDelCarrito}
+            />
           }
         />
         <Route
