@@ -46,9 +46,14 @@ const App = () => {
 
   return (
     <>
-      <nav>
-        <Link to="/">Inicio</Link> |{" "}
-        <Link to="/carrito">Carrito ({totalPiezas})</Link>
+      <nav className="navbar">
+        <Link to="/" className="logo">
+          🛒 NombreDeTuTienda
+        </Link>
+        <div className="nav-links">
+          <Link to="/">Inicio</Link>
+          <Link to="/carrito">Carrito ({totalPiezas})</Link>
+        </div>
       </nav>
 
       <Routes>

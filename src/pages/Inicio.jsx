@@ -87,17 +87,19 @@ const Inicio = () => {
       <p>
         Mostrando {productosFiltrados.length} de {productos.length} productos
       </p>
-      {productosFiltrados.map((producto) => (
-        <ProductCard
-          key={producto.id}
-          id={producto.id}
-          titulo={producto.title}
-          precio={producto.price}
-          descripcion={producto.description}
-          imagen={producto.thumbnail}
-          rating={producto.rating}
-        />
-      ))}
+      <div className="catalogo">
+        {productosFiltrados.map((producto) => (
+          <ProductCard
+            key={producto.id}
+            id={producto.id}
+            titulo={producto.title}
+            precio={producto.price}
+            descripcion={producto.description}
+            imagen={producto.thumbnail}
+            rating={producto.rating}
+          />
+        ))}
+      </div>
     </main>
   );
 };
