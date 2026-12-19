@@ -209,3 +209,52 @@ main h1 {
   text-align: right;
   margin-top: 16px;
 }
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 12px 16px;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .nav-links {
+    gap: 16px;
+  }
+
+  main {
+    padding: 16px;
+  }
+
+  .filtros input,
+  .filtros select {
+    width: 100%;
+  }
+
+  .detalle {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 20px;
+  }
+
+  .galeria {
+    grid-template-columns: 1fr;
+  }
+
+  .detalle-info h1 {
+    font-size: 1.5rem;
+  }
+
+  .carrito-item {
+    flex-wrap: wrap;
+  }
+
+  .carrito-info {
+    min-width: 150px;
+  }
+
+  .btn-quitar {
+    margin-left: auto;
+  }
+}
