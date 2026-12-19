@@ -57,36 +57,37 @@ const Inicio = () => {
   }
   return (
     <main>
-      <label htmlFor="buscador">Buscar producto:</label>
-      <input
-        id="buscador"
-        type="text"
-        value={busqueda}
-        onChange={(event) => {
-          setBusqueda(event.target.value);
-        }}
-      />
-      <label htmlFor="categories"> Categorías:</label>
-      <select
-        id="categories"
-        value={busquedaCategoria}
-        onChange={(event) => {
-          setBusquedaCategoria(event.target.value);
-        }}
-      >
-        <option value="">Todas</option>
-        {categorias.map((categoria) => {
-          return (
+      <div className="filtros">
+        <label htmlFor="buscador">Buscar producto:</label>
+        <input
+          id="buscador"
+          type="text"
+          placeholder="Ej. iPhone"
+          value={busqueda}
+          onChange={(event) => setBusqueda(event.target.value)}
+        />
+
+        <label htmlFor="categorias">Categoría:</label>
+        <select
+          id="categorias"
+          value={busquedaCategoria}
+          onChange={(event) => setBusquedaCategoria(event.target.value)}
+        >
+          <option value="">Todas</option>
+          {categorias.map((categoria) => (
             <option key={categoria} value={categoria}>
               {categoria}
             </option>
-          );
-        })}
-      </select>
-      {productosFiltrados.length === 0 && <p>No se encontraron productos 😕</p>}
-      <p>
+          ))}
+        </select>
+      </div>
+
+      <p className="contador">
         Mostrando {productosFiltrados.length} de {productos.length} productos
       </p>
+
+      {productosFiltrados.length === 0 && <p>No se encontraron productos 😕</p>}
+
       <div className="catalogo">
         {productosFiltrados.map((producto) => (
           <ProductCard
@@ -94,7 +95,6 @@ const Inicio = () => {
             id={producto.id}
             titulo={producto.title}
             precio={producto.price}
-            descripcion={producto.description}
             imagen={producto.thumbnail}
             rating={producto.rating}
           />
@@ -103,4 +103,5 @@ const Inicio = () => {
     </main>
   );
 };
+
 export default Inicio;

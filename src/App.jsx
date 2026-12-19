@@ -8,38 +8,33 @@ import Detalle from "./pages/Detalle";
 const App = () => {
   const [carrito, setCarrito] = useState([]);
 
+  // "prev" es siempre el carrito más reciente que React tiene guardado
   const agregarAlCarrito = (producto) => {
-    const yaEsta = carrito.find((item) => item.id === producto.id);
+    setCarrito((prev) => {
+      const yaEsta = prev.find((item) => item.id === producto.id);
 
-    if (yaEsta) {
-      setCarrito(
-        carrito.map((item) =>
+      if (yaEsta) {
+        return prev.map((item) =>
           item.id === producto.id
             ? { ...item, cantidad: item.cantidad + 1 }
             : item,
-        ),
-      );
-    } else {
-      setCarrito([...carrito, { ...producto, cantidad: 1 }]);
-    }
+        );
+      }
+      return [...prev, { ...producto, cantidad: 1 }];
+    });
   };
 
   const quitarDelCarrito = (id) => {
-    setCarrito(carrito.filter((item) => item.id !== id));
+    setCarrito((prev) => prev.filter((item) => item.id !== id));
   };
 
+  // Resta 1 y, si la cantidad llega a 0, el producto sale del carrito
   const restarDelCarrito = (id) => {
-    const item = carrito.find((p) => p.id === id);
-
-    if (item.cantidad === 1) {
-      quitarDelCarrito(id);
-    } else {
-      setCarrito(
-        carrito.map((p) =>
-          p.id === id ? { ...p, cantidad: p.cantidad - 1 } : p,
-        ),
-      );
-    }
+    setCarrito((prev) =>
+      prev
+        .map((p) => (p.id === id ? { ...p, cantidad: p.cantidad - 1 } : p))
+        .filter((p) => p.cantidad > 0),
+    );
   };
 
   const totalPiezas = carrito.reduce((total, item) => total + item.cantidad, 0);
@@ -48,7 +43,7 @@ const App = () => {
     <>
       <nav className="navbar">
         <Link to="/" className="logo">
-          🛒 NombreDeTuTienda
+          Taquito Shop
         </Link>
         <div className="nav-links">
           <Link to="/">Inicio</Link>
