@@ -1,8 +1,17 @@
 import { useParams } from "react-router";
 import { useState, useEffect } from "react";
-const Detalle = () => {
-  const [error, setError] = useState(null);
+
+// Al darle una "key" distinta por cada id, React crea un DetalleProducto
+// nuevo cuando cambia el producto, con su estado (producto, error) limpio.
+const Detalle = ({ agregarAlCarrito }) => {
   const { id } = useParams();
+  return (
+    <DetalleProducto key={id} id={id} agregarAlCarrito={agregarAlCarrito} />
+  );
+};
+
+const DetalleProducto = ({ id, agregarAlCarrito }) => {
+  const [error, setError] = useState(null);
   const [producto, setProducto] = useState(null);
 
   useEffect(() => {
@@ -25,20 +34,26 @@ const Detalle = () => {
 
   return (
     <main>
-      <h1>{producto.title}</h1>
+      <div className="detalle">
+        <div className="galeria">
+          {producto.images.map((imagen) => (
+            <img key={imagen} src={imagen} alt={producto.title} />
+          ))}
+        </div>
 
-      <div>
-        {producto.images.map((imagen) => (
-          <img key={imagen} src={imagen} alt={producto.title} width="200" />
-        ))}
+        <div className="detalle-info">
+          <h1>{producto.title}</h1>
+          <p className="precio">${producto.price}</p>
+          <p>{producto.description}</p>
+          <p>Categoría: {producto.category}</p>
+          <p>⭐ {producto.rating}</p>
+          <p>Disponibles: {producto.stock}</p>
+          {producto.stock < 10 && <p className="aviso">⚠️ ¡Últimas piezas!</p>}
+          <button onClick={() => agregarAlCarrito(producto)}>
+            Agregar al carrito 🛒
+          </button>
+        </div>
       </div>
-
-      <p>${producto.price}</p>
-      <p>{producto.description}</p>
-      <p>Categoría: {producto.category}</p>
-      <p>⭐ {producto.rating}</p>
-      <p>Disponibles: {producto.stock}</p>
-      {producto.stock < 10 && <p>⚠️ ¡Últimas piezas!</p>}
     </main>
   );
 };
